@@ -1,0 +1,443 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700;800;900&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #120005;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  font-family: "Montserrat", sans-serif;
+}
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.love-page {
+  width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #7b0825 0%, #26000d 42%, #080002 100%);
+  color: white;
+}
+
+/* ─── Floating Hearts ───────────────────────────────── */
+.hearts-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -60px;
+  /* will-change keeps each heart on its own composited layer so
+     the animation never causes a layout/paint, eliminating jumps */
+  will-change: transform, opacity;
+  opacity: 0;
+  animation-name: floatHeart;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(0.75) rotate(-8deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-115dvh) scale(1.1) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+/* ─── Intro Card ───────────────────────────────────── */
+.intro-card {
+  position: relative;
+  z-index: 3;
+  width: min(90vw, 390px);
+  max-height: 90dvh;
+  padding: 32px 24px;
+  border-radius: 32px;
+  text-align: center;
+  background: linear-gradient(145deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255, 90, 120, 0.45);
+  box-shadow: 0 0 45px rgba(255, 0, 65, 0.22), inset 0 0 30px rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  animation: introIn 0.8s ease both;
+}
+
+@keyframes introIn {
+  from { opacity: 0; transform: scale(0.92) translateY(18px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+.intro-heart {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  color: #ffb4c1;
+  text-shadow: 0 0 12px #ff1e55, 0 0 28px #ff003c;
+  animation: pulseMini 1.6s infinite ease-in-out;
+}
+
+@keyframes pulseMini {
+  0%, 100% { transform: scale(1);    }
+  50%       { transform: scale(1.09); }
+}
+
+.intro-card h1,
+.dedication-card h2,
+.final-card h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: 54px;
+  line-height: 1;
+  margin: 0 0 18px;
+  color: #ffd3dc;
+  text-shadow: 0 0 10px rgba(255, 45, 90, 0.95), 0 0 24px rgba(255, 0, 70, 0.7);
+}
+
+.intro-card p {
+  margin: 0 auto 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 235, 240, 0.9);
+}
+
+.love-line {
+  color: #ffccd6 !important;
+}
+
+.start-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffced9, #ff2f68);
+  color: #370010;
+  font-weight: 900;
+  font-size: 15px;
+  box-shadow: 0 0 22px rgba(255, 47, 104, 0.55), 0 12px 25px rgba(0,0,0,0.35);
+  transition: transform 0.2s ease;
+}
+
+.start-btn:active {
+  transform: scale(0.96);
+}
+
+/* ─── Phone Layout ─────────────────────────────────── */
+.phone-layout {
+  position: relative;
+  z-index: 3;
+  width: min(94vw, 430px);
+  height: 96dvh;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 12px;
+  overflow: hidden;
+  animation: introIn 0.7s ease both;
+}
+
+.dedication-card,
+.player-card,
+.lyrics-card,
+.final-card {
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.13), rgba(255,255,255,0.035));
+  border: 1px solid rgba(255, 90, 120, 0.42);
+  box-shadow: 0 0 32px rgba(255, 0, 65, 0.18), inset 0 0 20px rgba(255,255,255,0.035);
+  backdrop-filter: blur(18px);
+}
+
+/* ─── Dedication ───────────────────────────────────── */
+.dedication-card {
+  padding: 18px 18px 16px;
+  text-align: center;
+}
+
+.heart-decoration {
+  font-size: 28px;
+  color: #ff9cad;
+  text-shadow: 0 0 16px #ff174d;
+  margin-bottom: 2px;
+}
+
+.dedication-card h2 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.dedication-card p {
+  margin: 0;
+  color: rgba(255, 238, 242, 0.88);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.dedication-card span {
+  display: block;
+  margin-top: 8px;
+  font-family: "Great Vibes", cursive;
+  font-size: 30px;
+  color: #ffb4c1;
+  text-shadow: 0 0 14px #ff174d;
+}
+
+/* ─── Player ───────────────────────────────────────── */
+.player-card {
+  padding: 14px;
+  text-align: center;
+}
+
+.heart-player {
+  width: 132px;
+  height: 118px;
+  margin: 0 auto 8px;
+  background: transparent;
+  position: relative;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 12px #ff174d) drop-shadow(0 0 35px #ff003c);
+}
+
+.heart-player::before {
+  content: "♥";
+  position: absolute;
+  inset: 0;
+  font-size: 145px;
+  line-height: 105px;
+  color: #ff174d;
+  text-shadow: 0 0 12px #ff99aa, 0 0 30px #ff174d, 0 0 55px #ff003c;
+}
+
+.heart-player span {
+  position: relative;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 240, 244, 0.95);
+  color: #560018;
+  font-weight: 900;
+  font-size: 21px;
+  box-shadow: 0 0 22px rgba(255,255,255,0.5);
+}
+
+.beating {
+  animation: beat 1s infinite ease-in-out;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1);    }
+  45%       { transform: scale(1.12); }
+}
+
+.artist {
+  margin: 0;
+  color: #ffe1e7;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+.player-card h3 {
+  margin: 4px 0 12px;
+  color: #ff5178;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 18px;
+  text-shadow: 0 0 15px rgba(255, 23, 77, 0.85);
+}
+
+.progress-line {
+  width: 82%;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.18);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ff1e55, #ff9cad);
+  box-shadow: 0 0 12px #ff174d;
+  /* Smooth progress bar without jumps */
+  transition: width 0.25s linear;
+}
+
+/* ─── Lyrics ───────────────────────────────────────── */
+.lyrics-card {
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 16px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.lyrics-decoration {
+  flex: 0 0 auto;
+  color: #ff6f8c;
+  text-shadow: 0 0 16px #ff174d;
+  margin-bottom: 8px;
+}
+
+/* Viewport clips the scrolling track */
+.lyrics-viewport {
+  flex: 1 1 0;
+  overflow: hidden;
+  position: relative;
+  /* Fade top & bottom edges for a smooth feel */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 22%,
+    black 78%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 22%,
+    black 78%,
+    transparent 100%
+  );
+}
+
+/* The track slides based on --active-index CSS variable */
+.lyrics-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* LINE_HEIGHT = 46px; offset = 50% of viewport - 23px (half line) */
+  transform: translateY(calc(50% - 23px - var(--active-index, 0) * 46px));
+  /* Single smooth CSS transition — no JS animation needed */
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.lyric {
+  margin: 5px 0;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+  /* Line height = ~36px + 10px margin ≈ 46px total */
+  color: rgba(255, 225, 232, 0.38);
+  transition: color 0.4s ease, font-size 0.4s ease, text-shadow 0.4s ease;
+}
+
+.lyric.active {
+  font-size: clamp(20px, 5.5vw, 27px);
+  color: #fff0f4;
+  text-shadow: 0 0 10px #ff174d, 0 0 26px #ff003c;
+}
+
+/* ─── Final Card ───────────────────────────────────── */
+.final-card {
+  padding: 14px 16px;
+  text-align: center;
+  animation: introIn 0.6s ease both;
+}
+
+.final-card h2 {
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+
+.final-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(255, 235, 240, 0.86);
+}
+
+.final-card strong {
+  display: block;
+  margin-top: 7px;
+  font-family: "Great Vibes", cursive;
+  font-size: 28px;
+  color: #ffb4c1;
+  text-shadow: 0 0 14px #ff174d;
+}
+
+/* ─── Small screens ────────────────────────────────── */
+@media (max-height: 760px) {
+  .phone-layout {
+    gap: 8px;
+    height: 97dvh;
+  }
+
+  .dedication-card {
+    padding: 13px 14px;
+  }
+
+  .dedication-card h2 {
+    font-size: 35px;
+    margin-bottom: 6px;
+  }
+
+  .dedication-card p {
+    font-size: 12px;
+  }
+
+  .dedication-card span {
+    font-size: 25px;
+  }
+
+  .heart-player {
+    width: 112px;
+    height: 96px;
+  }
+
+  .heart-player::before {
+    font-size: 125px;
+    line-height: 88px;
+  }
+
+  .player-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .lyric {
+    font-size: 14px;
+    margin: 4px 0;
+  }
+
+  .lyric.active {
+    font-size: 20px;
+  }
+}
